@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;1,400&family=Great+Vibes&display=swap');
+
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-pale: #f5e6c0;
+  --rose: #c0576e;
+  --rose-light: #e8a0b0;
+  --rose-pale: #fdf0f3;
+  --cream: #fdf8f2;
+  --dark: #2a1a1f;
+  --soft: #8b6370;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'EB Garamond', serif;
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* PETALS */
+.petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  font-size: 1.2rem;
+  animation: fall linear infinite;
+  opacity: 0.7;
+}
+@keyframes fall {
+  0%   { transform: translateY(-60px) rotate(0deg); opacity: 0.8; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: center;
+  background: rgba(253,248,242,0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gold-pale);
+}
+nav a {
+  text-decoration: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--soft);
+  padding: 18px 22px;
+  transition: color 0.3s, background 0.3s;
+  border-bottom: 2px solid transparent;
+}
+nav a:hover, nav a.active {
+  color: var(--rose);
+  border-bottom-color: var(--gold);
+  background: rgba(201,168,76,0.06);
+}
+
+/* PAGE WRAPPER */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 40px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* SECTION LABELS */
+.section-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  text-align: center;
+}
+.section-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3.2rem, 8vw, 6rem);
+  color: var(--rose);
+  margin-bottom: 10px;
+  text-align: center;
+}
+.gold-rule {
+  width: 80px; height: 1px;
+  background: var(--gold);
+  margin: 0 auto 50px;
+  position: relative;
+}
+.gold-rule::before, .gold-rule::after {
+  content: '✦';
+  position: absolute; top: 50%; transform: translateY(-50%);
+  color: var(--gold); font-size: 0.6rem;
+}
+.gold-rule::before { left: -18px; }
+.gold-rule::after  { right: -18px; }
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: var(--dark);
+  color: rgba(245,230,192,0.4);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+}
+footer span { color: var(--rose-light); }
+
+/* KEYFRAMES */
+@keyframes fadeIn  { from { opacity:0 } to { opacity:1 } }
+@keyframes riseUp  { from { opacity:0; transform:translateY(40px) } to { opacity:1; transform:translateY(0) } }
+@keyframes bounce  { 0%,100% { transform:translateY(0) } 50% { transform:translateY(10px) } }
+@keyframes popIn   { from { opacity:0; transform:scale(0.6) } to { opacity:1; transform:scale(1) } }
+@keyframes burst   { 0% { transform:scale(0) rotate(-20deg); opacity:0 } 70% { transform:scale(1.2) rotate(5deg) } 100% { transform:scale(1) rotate(0deg); opacity:1 } }
+
+@media (max-width: 700px) {
+  nav a { padding: 13px 12px; font-size: 0.7rem; letter-spacing: 0.08em; }
+}

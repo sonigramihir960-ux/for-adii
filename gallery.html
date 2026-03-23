@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Anjali 🌹 — Memories</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: linear-gradient(150deg, #2a1a1f 0%, #3d1f28 50%, #2a1a1f 100%); color: white; }
+
+  .section-title { color: var(--gold-light); }
+  .section-label { color: var(--gold-pale); }
+  .gold-rule { background: var(--gold); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 860px;
+    width: 100%;
+  }
+  .gallery-card {
+    border-radius: 6px;
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 10px;
+    aspect-ratio: 1;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s, border-color 0.4s;
+    opacity: 0; transform: scale(0.88);
+    position: relative; overflow: hidden;
+  }
+  .gallery-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04), transparent);
+  }
+  .gallery-card.visible { opacity: 1; transform: scale(1); }
+  .gallery-card:hover {
+    transform: scale(1.05) translateY(-4px);
+    box-shadow: 0 16px 60px rgba(201,168,76,0.28);
+    border-color: rgba(201,168,76,0.5);
+  }
+  .gallery-card:nth-child(1) { grid-column: span 2; aspect-ratio: 2/1; }
+
+  .gallery-card-icon { font-size: 2.8rem; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3)); }
+  .gallery-card-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold-pale); opacity: 0.85;
+  }
+
+  .gallery-note {
+    margin-top: 36px;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    color: rgba(245,230,192,0.55);
+    font-size: 1.05rem; text-align: center; max-width: 480px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 640px) {
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-card:nth-child(1) { grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+<div id="petals"></div>
+<nav style="background: rgba(42,26,31,0.94); border-bottom-color: rgba(201,168,76,0.2);">
+  <a href="index.html" style="color:rgba(245,230,192,0.6)" target="_blank">Home</a>
+  <a href="about.html" style="color:rgba(245,230,192,0.6)" target="_blank">About Us</a>
+  <a href="gallery.html" class="active" style="color:var(--gold-light); border-bottom-color:var(--gold)" target="_blank">Memories</a>
+  <a href="wishes.html" style="color:rgba(245,230,192,0.6)" target="_blank">Wishes</a>
+  <a href="celebrate.html" style="color:rgba(245,230,192,0.6)" target="_blank">Celebrate</a>
+</nav>
+
+<div class="page">
+  <div class="section-label">Precious Moments</div>
+  <h2 class="section-title">Memories</h2>
+  <div class="gold-rule"></div>
+
+  <div class="gallery-grid">
+    <div class="gallery-card" style="background:rgba(192,87,110,0.18);">
+      <div class="gallery-card-icon">🌹</div>
+      <div class="gallery-card-label">First Date</div>
+    </div>
+    <div class="gallery-card" style="background:rgba(201,168,76,0.15);">
+      <div class="gallery-card-icon">🌟</div>
+      <div class="gallery-card-label">Stars &amp; Smiles</div>
+    </div>
+    <div class="gallery-card" style="background:rgba(192,87,110,0.12);">
+      <div class="gallery-card-icon">💃</div>
+      <div class="gallery-card-label">Dancing Nights</div>
+    </div>
+    <div class="gallery-card" style="background:rgba(201,168,76,0.12);">
+      <div class="gallery-card-icon">🎵</div>
+      <div class="gallery-card-label">Our Song</div>
+    </div>
+    <div class="gallery-card" style="background:rgba(192,87,110,0.15);">
+      <div class="gallery-card-icon">🌙</div>
+      <div class="gallery-card-label">Moonlit Evenings</div>
+    </div>
+    <div class="gallery-card" style="background:rgba(201,168,76,0.15);">
+      <div class="gallery-card-icon">💑</div>
+      <div class="gallery-card-label">Just Us</div>
+    </div>
+  </div>
+
+  <p class="gallery-note">
+    Every photograph is a frozen heartbeat —<br>
+    a reminder of how beautifully your story is unfolding.
+  </p>
+</div>
+
+<footer>Made with <span>♥</span> by Aditya &nbsp;·&nbsp; Happy Birthday <span>Anjali</span> 🌹</footer>
+
+<script>
+const petalEmojis = ['🌹','🌸','🌺','✿','❀','🌷'];
+const container = document.getElementById('petals');
+for (let i = 0; i < 16; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (7 + Math.random() * 9) + 's';
+  p.style.animationDelay = (Math.random() * 12) + 's';
+  p.style.fontSize = (0.8 + Math.random() * 1.1) + 'rem';
+  container.appendChild(p);
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.gallery-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.09) + 's';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
